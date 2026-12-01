@@ -1,0 +1,124 @@
+{
+  "config": {
+    "task": "add",
+    "hidden": 0,
+    "activation": "tanh",
+    "init": "uniform",
+    "optimizer": "sgd",
+    "learning_rate": 0.1,
+    "steps": 400,
+    "log_every": 20,
+    "seed": 7,
+    "split_seed": 17,
+    "grid_radius": 10
+  },
+  "runtime": {
+    "python": "3.14.7",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "dtype": "float64",
+    "device": "cpu",
+    "threads": 1
+  },
+  "first_update": {
+    "before": {
+      "readout.weight": [
+        [
+          -0.3120031881512851,
+          -0.32004541940396214
+        ]
+      ],
+      "readout.bias": [
+        0.5120767768766437
+      ]
+    },
+    "example_before_update": {
+      "inputs": [
+        -0.3,
+        0.2
+      ],
+      "prediction": 0.5416686494412367,
+      "target": -0.09999999999999998,
+      "squared_error": 0.4117386556757407,
+      "gradients": {
+        "inputs": [
+          -0.40040532872479034,
+          -0.41072622405758913
+        ],
+        "prediction": 1.2833372988824734,
+        "readout.weight": [
+          [
+            -0.385001189664742,
+            0.2566674597764947
+          ]
+        ],
+        "readout.bias": [
+          1.2833372988824734
+        ]
+      }
+    },
+    "batch_mse": 1.419150299831512,
+    "batch_gradients": {
+      "readout.weight": [
+        [
+          -0.9011398093314786,
+          -0.9072613665320457
+        ]
+      ],
+      "readout.bias": [
+        0.8951315631868536
+      ]
+    },
+    "after": {
+      "readout.weight": [
+        [
+          -0.2218892072181372,
+          -0.22931928275075758
+        ]
+      ],
+      "readout.bias": [
+        0.42256362055795826
+      ]
+    }
+  },
+  "final_parameters": {
+    "readout.weight": [
+      [
+        0.9999999999997036,
+        0.9999999999997033
+      ]
+    ],
+    "readout.bias": [
+      2.240379326973224e-14
+    ]
+  },
+  "learned_equations": [
+    "prediction = 1*a +1*b +2.2403793e-14"
+  ],
+  "metrics": {
+    "train": {
+      "count": 306,
+      "mse": 6.196020908458986e-26,
+      "mae": 2.0449504130373794e-13,
+      "max_abs_error": 5.706546346573305e-13
+    },
+    "validation": {
+      "count": 65,
+      "mse": 6.718577049639863e-26,
+      "mae": 2.0431919551142313e-13,
+      "max_abs_error": 6.155076448521868e-13
+    },
+    "test": {
+      "count": 70,
+      "mse": 7.627163671544777e-26,
+      "mae": 2.2795340627840283e-13,
+      "max_abs_error": 5.857536677922326e-13
+    },
+    "extrapolation": {
+      "count": 1240,
+      "mse": 3.113911594899999e-25,
+      "mae": 4.758032595698275e-13,
+      "max_abs_error": 1.2083667400020204e-12
+    }
+  }
+}

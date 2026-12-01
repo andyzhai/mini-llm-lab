@@ -1,0 +1,282 @@
+{
+  "config": {
+    "task": "multiply",
+    "hidden": 4,
+    "activation": "tanh",
+    "init": "zeros",
+    "optimizer": "adam",
+    "learning_rate": 0.02,
+    "steps": 2000,
+    "log_every": 20,
+    "seed": 7,
+    "split_seed": 17,
+    "grid_radius": 10
+  },
+  "runtime": {
+    "python": "3.14.7",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "dtype": "float64",
+    "device": "cpu",
+    "threads": 1
+  },
+  "first_update": {
+    "before": {
+      "hidden.weight": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "hidden.bias": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "readout.weight": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "readout.bias": [
+        0.0
+      ]
+    },
+    "example_before_update": {
+      "inputs": [
+        -0.3,
+        0.2
+      ],
+      "hidden_pre_activation": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hidden_activation": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "prediction": 0.0,
+      "target": -0.06,
+      "squared_error": 0.0036,
+      "gradients": {
+        "inputs": [
+          0.0,
+          0.0
+        ],
+        "hidden_pre_activation": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hidden_activation": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "prediction": 0.12,
+        "hidden.weight": [
+          [
+            -0.0,
+            0.0
+          ],
+          [
+            -0.0,
+            0.0
+          ],
+          [
+            -0.0,
+            0.0
+          ],
+          [
+            -0.0,
+            0.0
+          ]
+        ],
+        "hidden.bias": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "readout.weight": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "readout.bias": [
+          0.12
+        ]
+      }
+    },
+    "batch_mse": 0.13363104575163398,
+    "batch_gradients": {
+      "hidden.weight": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "hidden.bias": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "readout.weight": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "readout.bias": [
+        0.027516339869281047
+      ]
+    },
+    "after": {
+      "hidden.weight": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "hidden.bias": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "readout.weight": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "readout.bias": [
+        -0.01999999273159409
+      ]
+    }
+  },
+  "final_parameters": {
+    "hidden.weight": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "hidden.bias": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "readout.weight": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "readout.bias": [
+      -0.013758169934640524
+    ]
+  },
+  "learned_equations": [
+    "h0 = tanh(0*a +0*b +0)",
+    "h1 = tanh(0*a +0*b +0)",
+    "h2 = tanh(0*a +0*b +0)",
+    "h3 = tanh(0*a +0*b +0)",
+    "prediction = 0*h0 +0*h1 +0*h2 +0*h3 -0.01375817"
+  ],
+  "metrics": {
+    "train": {
+      "count": 306,
+      "mse": 0.13344175851168355,
+      "mae": 0.27522064163355975,
+      "max_abs_error": 1.0137581699346405
+    },
+    "validation": {
+      "count": 65,
+      "mse": 0.1267614943792164,
+      "mae": 0.2652905982905983,
+      "max_abs_error": 1.0137581699346405
+    },
+    "test": {
+      "count": 70,
+      "mse": 0.14715429190848453,
+      "mae": 0.28739589169000934,
+      "max_abs_error": 0.9137581699346405
+    },
+    "extrapolation": {
+      "count": 1240,
+      "mse": 2.609439287239951,
+      "mae": 1.3254438119333756,
+      "max_abs_error": 4.013758169934641
+    }
+  }
+}

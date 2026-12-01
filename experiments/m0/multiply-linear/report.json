@@ -1,0 +1,124 @@
+{
+  "config": {
+    "task": "multiply",
+    "hidden": 0,
+    "activation": "tanh",
+    "init": "uniform",
+    "optimizer": "adam",
+    "learning_rate": 0.02,
+    "steps": 2000,
+    "log_every": 20,
+    "seed": 7,
+    "split_seed": 17,
+    "grid_radius": 10
+  },
+  "runtime": {
+    "python": "3.14.7",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "dtype": "float64",
+    "device": "cpu",
+    "threads": 1
+  },
+  "first_update": {
+    "before": {
+      "readout.weight": [
+        [
+          -0.3120031881512851,
+          -0.32004541940396214
+        ]
+      ],
+      "readout.bias": [
+        0.5120767768766437
+      ]
+    },
+    "example_before_update": {
+      "inputs": [
+        -0.3,
+        0.2
+      ],
+      "prediction": 0.5416686494412367,
+      "target": -0.06,
+      "squared_error": 0.3620051637204417,
+      "gradients": {
+        "inputs": [
+          -0.3754450736726875,
+          -0.3851225905052721
+        ],
+        "prediction": 1.2033372988824733,
+        "readout.weight": [
+          [
+            -0.361001189664742,
+            0.24066745977649467
+          ]
+        ],
+        "readout.bias": [
+          1.2033372988824733
+        ]
+      }
+    },
+    "batch_mse": 0.4911398255350649,
+    "batch_gradients": {
+      "readout.weight": [
+        [
+          -0.23696333874324343,
+          -0.24308489594381058
+        ]
+      ],
+      "readout.bias": [
+        1.0206871187424091
+      ]
+    },
+    "after": {
+      "readout.weight": [
+        [
+          -0.2920031889952975,
+          -0.3000454202267199
+        ]
+      ],
+      "readout.bias": [
+        0.49207677707259007
+      ]
+    }
+  },
+  "final_parameters": {
+    "readout.weight": [
+      [
+        0.06059295721041869,
+        0.06059295721041869
+      ]
+    ],
+    "readout.bias": [
+      -0.01672841293515125
+    ]
+  },
+  "learned_equations": [
+    "prediction = 0.060592957*a +0.060592957*b -0.016728413"
+  ],
+  "metrics": {
+    "train": {
+      "count": 306,
+      "mse": 0.1308579693628981,
+      "mae": 0.2733927789887865,
+      "max_abs_error": 0.9832715870648487
+    },
+    "validation": {
+      "count": 65,
+      "mse": 0.14159011216726272,
+      "mae": 0.27733497854948,
+      "max_abs_error": 1.1379143273559886
+    },
+    "test": {
+      "count": 70,
+      "mse": 0.16221255179831776,
+      "mae": 0.2966284248067655,
+      "max_abs_error": 1.0318550316349469
+    },
+    "extrapolation": {
+      "count": 1240,
+      "mse": 2.6225086151478143,
+      "mae": 1.3280296478605207,
+      "max_abs_error": 4.259100241776826
+    }
+  }
+}
